@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import FoldText from "@/components/react-bits/FoldText";
 import CircularGallery from "@/components/CircularGallery";
 import RippleGrid from "@/components/RippleGrid";
@@ -210,7 +211,26 @@ export function HomeHero({ galleryItems }: HomeHeroProps) {
         </div>
       </div>
 
-      <div className="home-hero__footer relative z-10 mx-auto flex w-full max-w-[1440px] justify-end px-5 pb-7 sm:px-8 lg:px-[3.2%] lg:pb-8">
+      <div className="home-hero__footer relative z-10 mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 px-5 pb-7 sm:px-8 lg:px-[3.2%] lg:pb-8">
+        {/* Square Kiosk-inspired Hero Utility Dock */}
+        <div className="flex flex-wrap items-center gap-3 rounded-full border border-white/15 bg-black/55 px-4 py-2 backdrop-blur-md">
+          <span className="hidden text-xs font-medium text-white/75 sm:inline">
+            Digital strategy, web &amp; growth partner
+          </span>
+          <span aria-hidden="true" className="hidden h-3.5 w-px bg-white/20 sm:inline-block" />
+          <Link
+            href="/kontak"
+            className="group inline-flex items-center gap-1.5 rounded-full bg-[#ed1c2e] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-white hover:text-[#101114] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ed1c2e]"
+          >
+            Mulai proyek
+            <ArrowUpRight
+              size={13}
+              className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+        </div>
+
         <div className="flex items-center gap-5 lg:gap-6">
           <span className="min-w-[48px] text-right text-[11px] font-semibold tabular-nums text-white">
             <span aria-live="polite">{String(activeSlide + 1).padStart(2, "0")}</span>
