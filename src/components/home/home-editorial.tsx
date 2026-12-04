@@ -1,4 +1,5 @@
 import { HomeOpeningTransition } from "@/components/home/home-opening-transition";
+import { HomeScrollIsland } from "@/components/home/home-scroll-island";
 import { HomeSections } from "@/components/home/home-sections";
 import { HomeSmoothScroll } from "@/components/home/home-smooth-scroll";
 
@@ -40,6 +41,7 @@ export function HomeEditorial() {
     <HomeSmoothScroll>
       <HomeOpeningTransition galleryItems={heroGallery} />
       <HomeSections />
+      <HomeScrollIsland />
     </HomeSmoothScroll>
   );
 }

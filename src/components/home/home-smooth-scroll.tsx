@@ -10,13 +10,16 @@ import {
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ReactLenis, type LenisRef, useLenis } from "lenis/react";
+import { MotionConfig } from "motion/react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const anchorOffset = -120;
+const anchorOffset = -104;
 
 const lenisOptions = {
-  autoRaf: false,
+  lerp: 0.095,
+  duration: 1.15,
+  smoothWheel: true,
   anchors: { offset: anchorOffset },
   respectReducedMotion: true,
   stopInertiaOnNavigate: true,
@@ -42,12 +45,18 @@ function HomeScrollContent({ children }: HomeSmoothScrollProps) {
     const resizeObserver =
       typeof ResizeObserver === "undefined"
         ? null
-        : new ResizeObserver(() => lenis.resize());
+        : new ResizeObserver(() => {
+            lenis.resize();
+            ScrollTrigger.refresh();
+          });
     const content = contentRef.current;
 
     if (content) resizeObserver?.observe(content);
 
-    const resizeFrame = requestAnimationFrame(() => lenis.resize());
+    const resizeFrame = requestAnimationFrame(() => {
+      lenis.resize();
+      ScrollTrigger.refresh();
+    });
     lenis.on("scroll", updateScrollTrigger);
     gsap.ticker.add(updateLenis);
     gsap.ticker.lagSmoothing(0);
@@ -62,9 +71,15 @@ function HomeScrollContent({ children }: HomeSmoothScrollProps) {
   }, [lenis]);
 
   return (
-    <div ref={contentRef} className="home-page">
-      {children}
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div ref={contentRef} className="home-page relative">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-x-0 top-0 z-30 h-28 bg-gradient-to-b from-black/28 via-black/10 to-transparent backdrop-blur-[2px] [mask-image:linear-gradient(to_bottom,black_30%,transparent)]"
+        />
+        {children}
+      </div>
+    </MotionConfig>
   );
 }
 
@@ -90,7 +105,7 @@ export function HomeAnchor({ href, onClick, ...props }: HomeAnchorProps) {
 
     event.preventDefault();
     window.history.pushState(null, "", href);
-    lenis.scrollTo(target, { offset: anchorOffset });
+    lenis.scrollTo(target, { offset: anchorOffset, duration: 1.15 });
   };
 
   return <a {...props} href={href} onClick={handleClick} />;
@@ -100,7 +115,7 @@ export function HomeSmoothScroll({ children }: HomeSmoothScrollProps) {
   const lenisRef = useRef<LenisRef>(null);
 
   return (
-    <ReactLenis ref={lenisRef} root options={lenisOptions}>
+    <ReactLenis ref={lenisRef} root autoRaf={false} options={lenisOptions}>
       <HomeScrollContent>{children}</HomeScrollContent>
     </ReactLenis>
   );
