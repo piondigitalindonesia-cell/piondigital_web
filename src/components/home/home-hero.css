@@ -1,0 +1,152 @@
+.home-hero {
+  min-height: max(650px, min(790px, 100svh - 76px));
+  background:
+    radial-gradient(ellipse at 74% 48%, rgba(80, 0, 9, 0.26), transparent 40%),
+    #050506;
+}
+
+.home-hero__shade {
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(17, 18, 20, 0.86) 0%, rgba(17, 18, 20, 0.58) 58%, rgba(17, 18, 20, 0.18) 100%);
+}
+
+.home-hero__layout {
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+}
+
+.home-hero__eyebrow-mark {
+  width: 4px;
+  height: 17px;
+  background: #ed1c2e;
+  transform: skew(-28deg);
+}
+
+.home-hero__stage {
+  min-height: clamp(430px, 43vw, 590px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: clamp(0px, 4vw, 36px);
+}
+
+.home-hero__gallery-panel {
+  width: min(100%, 600px);
+}
+
+.home-hero__gallery {
+  height: clamp(320px, 35vw, 440px);
+}
+
+.pion-home-opening {
+  position: relative;
+  isolation: isolate;
+}
+
+.pion-home-opening__hero {
+  position: sticky;
+  z-index: 0;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+}
+
+.pion-home-opening__hero .home-hero {
+  height: 100%;
+  min-height: 100%;
+  transform-origin: center;
+}
+
+.pion-home-opening > .pion-home-story {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 1023px) {
+  .home-hero {
+    min-height: max(780px, 100svh - 70px);
+  }
+
+  .home-hero__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-hero__copy {
+    max-width: 650px;
+  }
+
+  .home-hero__stage {
+    width: min(100%, 760px);
+    min-height: clamp(360px, 58vw, 500px);
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .home-hero__gallery-panel {
+    width: min(100%, 600px);
+  }
+
+  .home-hero__gallery {
+    height: clamp(300px, 45vw, 420px);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .pion-home-opening__hero {
+    height: max(780px, 100vh);
+    height: max(780px, 100svh);
+  }
+}
+
+@media (max-width: 639px) {
+  .home-hero {
+    min-height: auto;
+  }
+
+  .home-hero__layout {
+    padding-top: 40px;
+    padding-bottom: 4px;
+  }
+
+  .home-hero__stage {
+    min-height: auto;
+    margin-top: 18px;
+  }
+
+  .home-hero__gallery {
+    height: 300px;
+  }
+
+  .pion-home-opening__hero {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .pion-home-opening__hero .home-hero {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pion-home-opening__hero {
+    position: relative;
+    top: auto;
+  }
+
+  .pion-home-opening__hero .home-hero {
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .home-hero *,
+  .home-hero *::before,
+  .home-hero *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

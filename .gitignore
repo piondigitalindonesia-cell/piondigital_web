@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local reference & archive files
+/.agents.zip
+/.agents/skills/skills.zip
+/Company Profile PION DIGITAL.pdf
+/Kora — Growth Consulting & Agency Framer Template.html
+/profile-assets/
+/profile-pages/
